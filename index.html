@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arbeitsblatt: Saure, neutrale und alkalische Lösungen</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --line:#d9e2ec;
+      --text:#1f2937;
+      --muted:#5b6b7b;
+      --accent:#2563eb;
+      --accent-2:#0ea5e9;
+      --good:#15803d;
+      --bad:#b91c1c;
+      --warn:#d97706;
+      --soft:#eef4ff;
+      --soft-green:#eefbf1;
+      --soft-yellow:#fff9e8;
+      --soft-red:#fff1f2;
+      --shadow:0 8px 24px rgba(15,23,42,0.08);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#f7fbff 0%, #eef4fb 100%);
+      color:var(--text);
+    }
+
+    .wrap{
+      max-width:1200px;
+      margin:0 auto;
+      padding:24px;
+    }
+
+    .hero{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:24px;
+      box-shadow:var(--shadow);
+      margin-bottom:20px;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size:clamp(1.8rem, 3vw, 2.6rem);
+    }
+
+    .subtitle{
+      color:var(--muted);
+      line-height:1.5;
+      margin-bottom:18px;
+    }
+
+    .topbar{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:14px;
+      align-items:center;
+    }
+
+    .scorebox{
+      min-width:280px;
+      background:var(--soft);
+      border:1px solid #cfe0ff;
+      border-radius:18px;
+      padding:14px 16px;
+    }
+
+    .scoreline{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      font-weight:bold;
+      margin-bottom:10px;
+    }
+
+    .progress{
+      height:12px;
+      background:#dbe7fb;
+      border-radius:999px;
+      overflow:hidden;
+    }
+
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      transition:width .3s ease;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:20px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:20px;
+    }
+
+    .section-title{
+      margin:0 0 14px;
+      font-size:1.3rem;
+    }
+
+    .hint{
+      color:var(--muted);
+      margin:0 0 14px;
+      line-height:1.45;
+    }
+
+    .station{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      margin-bottom:16px;
+      background:#fcfdff;
+    }
+
+    .station h3{
+      margin:0 0 8px;
+      font-size:1.1rem;
+    }
+
+    .station-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .choice-group h4{
+      margin:0 0 10px;
+      font-size:1rem;
+    }
+
+    .btn-grid{
+      display:grid;
+      gap:10px;
+    }
+
+    button.choice{
+      border:2px solid #d7e0ea;
+      background:#fff;
+      color:var(--text);
+      border-radius:14px;
+      padding:12px 14px;
+      text-align:left;
+      font-size:0.98rem;
+      cursor:pointer;
+      transition:.15s ease;
+    }
+
+    button.choice:hover{
+      transform:translateY(-1px);
+      border-color:#b9cde3;
+    }
+
+    button.choice.active{
+      border-color:var(--accent);
+      background:#eff6ff;
+      box-shadow:0 0 0 3px rgba(37,99,235,.08);
+    }
+
+    .station-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .action{
+      border:none;
+      border-radius:12px;
+      padding:11px 14px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .primary{
+      background:var(--accent);
+      color:#fff;
+    }
+
+    .secondary{
+      background:#eef2f7;
+      color:var(--text);
+    }
+
+    .beaker-wrap{
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      min-height:210px;
+      margin-top:8px;
+    }
+
+    .beaker{
+      width:140px;
+      height:170px;
+      border:4px solid #90a4b8;
+      border-top:8px solid #90a4b8;
+      border-radius:0 0 20px 20px;
+      position:relative;
+      background:linear-gradient(180deg,#ffffff 0%, #f6fbff 100%);
+      overflow:hidden;
+    }
+
+    .liquid{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      height:62%;
+      background:#ecf0f4;
+      transition:background .35s ease;
+      border-top:2px solid rgba(255,255,255,.7);
+    }
+
+    .glass-shine{
+      position:absolute;
+      top:12px;
+      left:12px;
+      width:20px;
+      height:120px;
+      background:rgba(255,255,255,.35);
+      border-radius:999px;
+    }
+
+    .result-box{
+      margin-top:12px;
+      border-radius:14px;
+      padding:12px;
+      background:#f8fafc;
+      border:1px solid var(--line);
+      line-height:1.45;
+    }
+
+    .feedback{
+      margin-top:10px;
+      font-weight:bold;
+    }
+
+    .good{color:var(--good)}
+    .bad{color:var(--bad)}
+    .warn{color:var(--warn)}
+
+    .sticky-panel{
+      position:sticky;
+      top:18px;
+    }
+
+    .legend{
+      display:grid;
+      gap:10px;
+    }
+
+    .legend-item{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fbfdff;
+    }
+
+    .dot{
+      width:18px;
+      height:18px;
+      border-radius:999px;
+      border:1px solid rgba(0,0,0,.08);
+      flex:0 0 auto;
+    }
+
+    .notice{
+      margin-top:16px;
+      padding:14px;
+      border-radius:16px;
+      background:var(--soft-yellow);
+      border:1px solid #f3df9a;
+      line-height:1.45;
+    }
+
+    .analysis-card{
+      margin-top:22px;
+      background:linear-gradient(180deg,#ffffff 0%, #fbfdff 100%);
+      border:2px solid #cfe0ff;
+    }
+
+    .analysis-header{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-bottom:8px;
+    }
+
+    .analysis-badge{
+      background:#e8f0ff;
+      color:#1d4ed8;
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:bold;
+      border:1px solid #c9d9ff;
+    }
+
+    .question{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      margin:14px 0;
+      background:#fff;
+    }
+
+    .question h4{
+      margin:0 0 10px;
+      font-size:1rem;
+    }
+
+    .row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+    }
+
+    select, input[type="number"]{
+      border:2px solid #d7e0ea;
+      border-radius:12px;
+      padding:10px 12px;
+      font-size:1rem;
+      background:#fff;
+    }
+
+    .check-btn{
+      margin-top:10px;
+      background:#111827;
+      color:#fff;
+      border:none;
+      border-radius:12px;
+      padding:10px 14px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    .answer-feedback{
+      margin-top:10px;
+      font-weight:bold;
+      line-height:1.45;
+    }
+
+    .summary{
+      margin-top:20px;
+      padding:16px;
+      border-radius:18px;
+      background:#eefbf1;
+      border:1px solid #bde4c7;
+    }
+
+    .footer-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .big-btn{
+      border:none;
+      border-radius:14px;
+      padding:12px 16px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    .show-analysis{
+      background:#0f766e;
+      color:#fff;
+    }
+
+    .reset-all{
+      background:#e5e7eb;
+      color:#111827;
+    }
+
+    @media (max-width: 960px){
+      .layout{
+        grid-template-columns:1fr;
+      }
+      .sticky-panel{
+        position:static;
+      }
+    }
+
+    @media (max-width: 700px){
+      .station-grid{
+        grid-template-columns:1fr;
+      }
+      .topbar{
+        grid-template-columns:1fr;
+      }
+      .scorebox{
+        min-width:unset;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="topbar">
+        <div>
+          <h1>🧪 Saure, neutrale und alkalische Lösungen</h1>
+          <p class="subtitle">
+            Interaktives Arbeitsblatt: Wähle zuerst einen Indikator und dann eine Prüflösung.
+            Beobachte den Farbumschlag im Becherglas. <strong>Die Auswertungsfragen stehen weiter unten im Abschnitt „📝 Auswertung“.</strong>
+          </p>
+        </div>
+        <div class="scorebox">
+          <div class="scoreline">
+            <span>Punkte</span>
+            <span><span id="score">0</span> / <span id="maxScore">20</span></span>
+          </div>
+          <div class="progress"><div class="bar" id="progressBar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <main>
+        <section class="card">
+          <h2 class="section-title">1. Laborstationen</h2>
+          <p class="hint">
+            Bearbeite die sechs Stationen. An jeder Station wählst du einen <strong>Indikator</strong> und eine <strong>Prüflösung</strong>.
+            Drücke dann auf <strong>„Mischung prüfen“</strong>.
+          </p>
+
+          <div id="stations"></div>
+
+          <div class="footer-actions">
+            <button class="big-btn show-analysis" onclick="scrollToAnalysis()">📝 Zur Auswertung springen</button>
+            <button class="big-btn reset-all" onclick="resetAll()">Alles zurücksetzen</button>
+          </div>
+        </section>
+
+        <section class="card analysis-card" id="analysisSection">
+          <div class="analysis-header">
+            <h2 class="section-title" style="margin:0;">📝 Auswertung</h2>
+            <div class="analysis-badge">Hier befinden sich die Auswertungsfragen</div>
+          </div>
+
+          <p class="hint">
+            Beantworte jetzt die Auswertungsfragen. Die Antworten beziehen sich auf die Beobachtungen aus den Stationen.
+          </p>
+
+          <div class="question">
+            <h4>Frage 1: Wie wird eine <strong>saure Lösung</strong> mit Bromthymolblau angezeigt?</h4>
+            <div class="row">
+              <select id="q1">
+                <option value="">Bitte wählen</option>
+                <option value="gelb">gelb</option>
+                <option value="gruen">grün</option>
+                <option value="blau">blau</option>
+              </select>
+            </div>
+            <button class="check-btn" onclick="checkQuestion(1)">Antwort prüfen</button>
+            <div class="answer-feedback" id="fb1"></div>
+          </div>
+
+          <div class="question">
+            <h4>Frage 2: Welche Einordnung passt zu einer Lösung mit <strong>pH 7</strong>?</h4>
+            <div class="row">
+              <select id="q2">
+                <option value="">Bitte wählen</option>
+                <option value="sauer">sauer</option>
+                <option value="neutral">neutral</option>
+                <option value="alkalisch">alkalisch</option>
+              </select>
+            </div>
+            <button class="check-btn" onclick="checkQuestion(2)">Antwort prüfen</button>
+            <div class="answer-feedback" id="fb2"></div>
+          </div>
+
+          <div class="question">
+            <h4>Frage 3: Phenolphthalein bleibt farblos bei einer ...</h4>
+            <div class="row">
+              <select id="q3">
+                <option value="">Bitte wählen</option>
+                <option value="sauren_oder_neutralen">sauren oder neutralen Lösung</option>
+                <option value="alkalischen">alkalischen Lösung</option>
+              </select>
+            </div>
+            <button class="check-btn" onclick="checkQuestion(3)">Antwort prüfen</button>
+            <div class="answer-feedback" id="fb3"></div>
+          </div>
+
+          <div class="question">
+            <h4>Frage 4: Trage einen möglichen pH-Wert für eine <strong>alkalische</strong> Lösung ein.</h4>
+            <div class="row">
+              <input type="number" id="q4" min="0" max="14" step="1" placeholder="z. B. 10" />
+            </div>
+            <button class="check-btn" onclick="checkQuestion(4)">Antwort prüfen</button>
+            <div class="answer-feedback" id="fb4"></div>
+          </div>
+
+          <div class="question">
+            <h4>Frage 5: Welche Farbe zeigt <strong>Lackmus</strong> in einer alkalischen Lösung?</h4>
+            <div class="row">
+              <select id="q5">
+                <option value="">Bitte wählen</option>
+                <option value="rot">rot</option>
+                <option value="violett">violett</option>
+                <option value="blau">blau</option>
+              </select>
+            </div>
+            <button class="check-btn" onclick="checkQuestion(5)">Antwort prüfen</button>
+            <div class="answer-feedback" id="fb5"></div>
+          </div>
+
+          <div class="question">
+            <h4>Frage 6: Ist eine Lösung mit <strong>pH 3</strong> sauer, neutral oder alkalisch?</h4>
+            <div class="row">
+              <select id="q6">
+                <option value="">Bitte wählen</option>
+                <option value="sauer">sauer</option>
+                <option value="neutral">neutral</option>
+                <option value="alkalisch">alkalisch</option>
+              </select>
+            </div>
+            <button class="check-btn" onclick="checkQuestion(6)">Antwort prüfen</button>
+            <div class="answer-feedback" id="fb6"></div>
+          </div>
+
+          <div class="question">
+            <h4>Frage 7: Welche Farbe zeigt <strong>Bromthymolblau</strong> bei einer neutralen Lösung?</h4>
+            <div class="row">
+              <select id="q7">
+                <option value="">Bitte wählen</option>
+                <option value="gelb">gelb</option>
+                <option value="gruen">grün</option>
+                <option value="blau">blau</option>
+              </select>
+            </div>
+            <button class="check-btn" onclick="checkQuestion(7)">Antwort prüfen</button>
+            <div class="answer-feedback" id="fb7"></div>
+          </div>
+
+          <div class="question">
+            <h4>Frage 8: Trage einen möglichen pH-Wert für eine <strong>saure</strong> Lösung ein.</h4>
+            <div class="row">
+              <input type="number" id="q8" min="0" max="14" step="1" placeholder="z. B. 2" />
+            </div>
+            <button class="check-btn" onclick="checkQuestion(8)">Antwort prüfen</button>
+            <div class="answer-feedback" id="fb8"></div>
+          </div>
+
+          <div class="summary" id="finalSummary">
+            <strong>Zwischenstand:</strong> Bearbeite zuerst die Stationen und danach die Auswertungsfragen.
+          </div>
+        </section>
+      </main>
+
+      <aside>
+        <div class="card sticky-panel">
+          <h2 class="section-title">Merkhilfe</h2>
+          <div class="legend">
+            <div class="legend-item"><span class="dot" style="background:#ef4444;"></span> Lackmus in sauer: rot</div>
+            <div class="legend-item"><span class="dot" style="background:#8b5cf6;"></span> Lackmus in neutral: violett</div>
+            <div class="legend-item"><span class="dot" style="background:#2563eb;"></span> Lackmus in alkalisch: blau</div>
+
+            <div class="legend-item"><span class="dot" style="background:#ffffff;"></span> Phenolphthalein in sauer/neutral: farblos</div>
+            <div class="legend-item"><span class="dot" style="background:#ec4899;"></span> Phenolphthalein in alkalisch: pink</div>
+
+            <div class="legend-item"><span class="dot" style="background:#facc15;"></span> Bromthymolblau in sauer: gelb</div>
+            <div class="legend-item"><span class="dot" style="background:#22c55e;"></span> Bromthymolblau in neutral: grün</div>
+            <div class="legend-item"><span class="dot" style="background:#2563eb;"></span> Bromthymolblau in alkalisch: blau</div>
+          </div>
+
+          <div class="notice">
+            <strong>Wichtig:</strong><br>
+            <strong>sauer</strong> → pH kleiner als 7<br>
+            <strong>neutral</strong> → pH gleich 7<br>
+            <strong>alkalisch</strong> → pH größer als 7
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const stationData = [
+      {
+        id: 1,
+        title: "Station 1",
+        prompt: "Untersuche eine saure Lösung.",
+        solutions: [
+          { key:"salzsaeure", label:"Salzsäure", type:"sauer", ph:1 },
+          { key:"wasser", label:"Wasser", type:"neutral", ph:7 },
+          { key:"natronlauge", label:"Natronlauge", type:"alkalisch", ph:13 }
+        ]
+      },
+      {
+        id: 2,
+        title: "Station 2",
+        prompt: "Untersuche eine neutrale Lösung.",
+        solutions: [
+          { key:"wasser", label:"Wasser", type:"neutral", ph:7 },
+          { key:"essig", label:"Essig", type:"sauer", ph:3 },
+          { key:"seifenloesung", label:"Seifenlösung", type:"alkalisch", ph:10 }
+        ]
+      },
+      {
+        id: 3,
+        title: "Station 3",
+        prompt: "Untersuche eine alkalische Lösung.",
+        solutions: [
+          { key:"natronlauge", label:"Natronlauge", type:"alkalisch", ph:13 },
+          { key:"zitronensaft", label:"Zitronensaft", type:"sauer", ph:2 },
+          { key:"destilliertes_wasser", label:"Destilliertes Wasser", type:"neutral", ph:7 }
+        ]
+      },
+      {
+        id: 4,
+        title: "Station 4",
+        prompt: "Finde wieder eine saure Lösung.",
+        solutions: [
+          { key:"zitronensaft", label:"Zitronensaft", type:"sauer", ph:2 },
+          { key:"seifenloesung", label:"Seifenlösung", type:"alkalisch", ph:10 },
+          { key:"wasser", label:"Wasser", type:"neutral", ph:7 }
+        ]
+      },
+      {
+        id: 5,
+        title: "Station 5",
+        prompt: "Finde eine neutrale Lösung.",
+        solutions: [
+          { key:"destilliertes_wasser", label:"Destilliertes Wasser", type:"neutral", ph:7 },
+          { key:"salzsaeure", label:"Salzsäure", type:"sauer", ph:1 },
+          { key:"natronlauge", label:"Natronlauge", type:"alkalisch", ph:13 }
+        ]
+      },
+      {
+        id: 6,
+        title: "Station 6",
+        prompt: "Finde eine alkalische Lösung.",
+        solutions: [
+          { key:"seifenloesung", label:"Seifenlösung", type:"alkalisch", ph:10 },
+          { key:"essig", label:"Essig", type:"sauer", ph:3 },
+          { key:"wasser", label:"Wasser", type:"neutral", ph:7 }
+        ]
+      }
+    ];
+
+    const indicators = [
+      { key:"lackmus", label:"Lackmus" },
+      { key:"phenolphthalein", label:"Phenolphthalein" },
+      { key:"bromthymolblau", label:"Bromthymolblau" }
+    ];
+
+    const state = {
+      stations: {},
+      awarded: {},
+      score: 0,
+      maxScore: 20
+    };
+
+    function init() {
+      document.getElementById("maxScore").textContent = state.maxScore;
+      renderStations();
+      updateScore();
+    }
+
+    function renderStations() {
+      const container = document.getElementById("stations");
+      container.innerHTML = "";
+
+      stationData.forEach(station => {
+        state.stations[station.id] = {
+          indicator: "",
+          solutionKey: "",
+          solved: false
+        };
+
+        const div = document.createElement("div");
+        div.className = "station";
+        div.innerHTML = `
+          <h3>${station.title}</h3>
+          <p class="hint" style="margin-bottom:8px;">${station.prompt}</p>
+
+          <div class="station-grid">
+            <div class="choice-group">
+              <h4>Indikator wählen</h4>
+              <div class="btn-grid">
+                ${indicators.map(ind => `
+                  <button class="choice"
+                          id="ind-${station.id}-${ind.key}"
+                          onclick="selectIndicator(${station.id}, '${ind.key}')">${ind.label}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="choice-group">
+              <h4>Prüflösung wählen</h4>
+              <div class="btn-grid">
+                ${station.solutions.map(sol => `
+                  <button class="choice"
+                          id="sol-${station.id}-${sol.key}"
+                          onclick="selectSolution(${station.id}, '${sol.key}')">${sol.label}</button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="station-actions">
+            <button class="action primary" onclick="runStation(${station.id})">Mischung prüfen</button>
+            <button class="action secondary" onclick="resetStation(${station.id})">Station zurücksetzen</button>
+          </div>
+
+          <div class="beaker-wrap">
+            <div class="beaker">
+              <div class="glass-shine"></div>
+              <div class="liquid" id="liquid-${station.id}"></div>
+            </div>
+          </div>
+
+          <div class="result-box" id="result-${station.id}">
+            Noch keine Mischung durchgeführt.
+          </div>
+          <div class="feedback" id="feedback-${station.id}"></div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function selectIndicator(stationId, indicatorKey) {
+      state.stations[stationId].indicator = indicatorKey;
+      indicators.forEach(ind => {
+        const btn = document.getElementById(`ind-${stationId}-${ind.key}`);
+        btn.classList.toggle("active", ind.key === indicatorKey);
+      });
+    }
+
+    function selectSolution(stationId, solutionKey) {
+      state.stations[stationId].solutionKey = solutionKey;
+      const station = stationData.find(s => s.id === stationId);
+      station.solutions.forEach(sol => {
+        const btn = document.getElementById(`sol-${stationId}-${sol.key}`);
+        btn.classList.toggle("active", sol.key === solutionKey);
+      });
+    }
+
+    function runStation(stationId) {
+      const entry = state.stations[stationId];
+      const resultBox = document.getElementById(`result-${stationId}`);
+      const feedback = document.getElementById(`feedback-${stationId}`);
+      const liquid = document.getElementById(`liquid-${stationId}`);
+
+      if (!entry.indicator || !entry.solutionKey) {
+        feedback.className = "feedback warn";
+        feedback.textContent = "Bitte wähle zuerst einen Indikator und eine Prüflösung.";
+        return;
+      }
+
+      const station = stationData.find(s => s.id === stationId);
+      const solution = station.solutions.find(sol => sol.key === entry.solutionKey);
+
+      const obs = getObservation(entry.indicator, solution.type);
+
+      liquid.style.background = obs.colorHex;
+      resultBox.innerHTML = `
+        <strong>Beobachtung:</strong> ${obs.text}<br>
+        <strong>Einordnung der Lösung:</strong> ${solution.type}<br>
+        <strong>Möglicher pH-Wert:</strong> ${solution.ph}
+      `;
+
+      let correctForStation = false;
+      if (stationId === 1 && solution.type === "sauer") correctForStation = true;
+      if (stationId === 2 && solution.type === "neutral") correctForStation = true;
+      if (stationId === 3 && solution.type === "alkalisch") correctForStation = true;
+      if (stationId === 4 && solution.type === "sauer") correctForStation = true;
+      if (stationId === 5 && solution.type === "neutral") correctForStation = true;
+      if (stationId === 6 && solution.type === "alkalisch") correctForStation = true;
+
+      if (correctForStation) {
+        feedback.className = "feedback good";
+        feedback.textContent = "✔ Richtig: Diese Station wurde passend bearbeitet.";
+        if (!state.awarded[`station${stationId}`]) {
+          state.awarded[`station${stationId}`] = true;
+          state.score += 2;
+          updateScore();
+        }
+      } else {
+        feedback.className = "feedback bad";
+        feedback.textContent = "✘ Diese Lösung passt nicht zur Aufgabenstellung der Station.";
+      }
+
+      entry.solved = true;
+      updateSummary();
+    }
+
+    function getObservation(indicator, solutionType) {
+      if (indicator === "lackmus") {
+        if (solutionType === "sauer") return { text:"Lackmus färbt sich rot.", colorHex:"#ef4444" };
+        if (solutionType === "neutral") return { text:"Lackmus erscheint violett.", colorHex:"#8b5cf6" };
+        return { text:"Lackmus färbt sich blau.", colorHex:"#2563eb" };
+      }
+
+      if (indicator === "phenolphthalein") {
+        if (solutionType === "alkalisch") return { text:"Phenolphthalein färbt sich pink.", colorHex:"#ec4899" };
+        return { text:"Phenolphthalein bleibt farblos.", colorHex:"#f3f4f6" };
+      }
+
+      if (indicator === "bromthymolblau") {
+        if (solutionType === "sauer") return { text:"Bromthymolblau färbt sich gelb.", colorHex:"#facc15" };
+        if (solutionType === "neutral") return { text:"Bromthymolblau färbt sich grün.", colorHex:"#22c55e" };
+        return { text:"Bromthymolblau färbt sich blau.", colorHex:"#2563eb" };
+      }
+
+      return { text:"Keine Beobachtung.", colorHex:"#e5e7eb" };
+    }
+
+    function resetStation(stationId) {
+      state.stations[stationId] = { indicator:"", solutionKey:"", solved:false };
+      indicators.forEach(ind => {
+        const btn = document.getElementById(`ind-${stationId}-${ind.key}`);
+        btn.classList.remove("active");
+      });
+
+      const station = stationData.find(s => s.id === stationId);
+      station.solutions.forEach(sol => {
+        const btn = document.getElementById(`sol-${stationId}-${sol.key}`);
+        btn.classList.remove("active");
+      });
+
+      document.getElementById(`liquid-${stationId}`).style.background = "#ecf0f4";
+      document.getElementById(`result-${stationId}`).innerHTML = `Noch keine Mischung durchgeführt.`;
+      document.getElementById(`feedback-${stationId}`).textContent = "";
+      document.getElementById(`feedback-${stationId}`).className = "feedback";
+    }
+
+    function checkQuestion(n) {
+      const fb = document.getElementById(`fb${n}`);
+
+      if (n === 1) {
+        const val = document.getElementById("q1").value;
+        if (val === "gelb") {
+          awardQuestion("q1");
+          fb.className = "answer-feedback good";
+          fb.textContent = "✔ Richtig: Bromthymolblau zeigt saure Lösungen gelb an.";
+        } else {
+          fb.className = "answer-feedback bad";
+          fb.textContent = "✘ Nicht richtig. Bei einer sauren Lösung wird Bromthymolblau gelb.";
+        }
+      }
+
+      if (n === 2) {
+        const val = document.getElementById("q2").value;
+        if (val === "neutral") {
+          awardQuestion("q2");
+          fb.className = "answer-feedback good";
+          fb.textContent = "✔ Richtig: pH 7 ist neutral.";
+        } else {
+          fb.className = "answer-feedback bad";
+          fb.textContent = "✘ Nicht richtig. pH 7 bedeutet neutral.";
+        }
+      }
+
+      if (n === 3) {
+        const val = document.getElementById("q3").value;
+        if (val === "sauren_oder_neutralen") {
+          awardQuestion("q3");
+          fb.className = "answer-feedback good";
+          fb.textContent = "✔ Richtig: Phenolphthalein bleibt in sauren und neutralen Lösungen farblos.";
+        } else {
+          fb.className = "answer-feedback bad";
+          fb.textContent = "✘ Nicht richtig. Pink wird Phenolphthalein erst in alkalischen Lösungen.";
+        }
+      }
+
+      if (n === 4) {
+        const val = Number(document.getElementById("q4").value);
+        if (!Number.isNaN(val) && val > 7 && val <= 14) {
+          awardQuestion("q4");
+          fb.className = "answer-feedback good";
+          fb.textContent = "✔ Richtig: Jeder pH-Wert über 7 ist alkalisch.";
+        } else {
+          fb.className = "answer-feedback bad";
+          fb.textContent = "✘ Nicht richtig. Eine alkalische Lösung hat einen pH-Wert größer als 7.";
+        }
+      }
+
+      if (n === 5) {
+        const val = document.getElementById("q5").value;
+        if (val === "blau") {
+          awardQuestion("q5");
+          fb.className = "answer-feedback good";
+          fb.textContent = "✔ Richtig: Lackmus wird in alkalischen Lösungen blau.";
+        } else {
+          fb.className = "answer-feedback bad";
+          fb.textContent = "✘ Nicht richtig. In alkalischen Lösungen ist Lackmus blau.";
+        }
+      }
+
+      if (n === 6) {
+        const val = document.getElementById("q6").value;
+        if (val === "sauer") {
+          awardQuestion("q6");
+          fb.className = "answer-feedback good";
+          fb.textContent = "✔ Richtig: pH 3 ist sauer.";
+        } else {
+          fb.className = "answer-feedback bad";
+          fb.textContent = "✘ Nicht richtig. Ein pH-Wert von 3 ist sauer.";
+        }
+      }
+
+      if (n === 7) {
+        const val = document.getElementById("q7").value;
+        if (val === "gruen") {
+          awardQuestion("q7");
+          fb.className = "answer-feedback good";
+          fb.textContent = "✔ Richtig: Bromthymolblau ist bei neutralen Lösungen grün.";
+        } else {
+          fb.className = "answer-feedback bad";
+          fb.textContent = "✘ Nicht richtig. Bei neutralen Lösungen ist Bromthymolblau grün.";
+        }
+      }
+
+      if (n === 8) {
+        const val = Number(document.getElementById("q8").value);
+        if (!Number.isNaN(val) && val >= 0 && val < 7) {
+          awardQuestion("q8");
+          fb.className = "answer-feedback good";
+          fb.textContent = "✔ Richtig: Jeder pH-Wert unter 7 ist sauer.";
+        } else {
+          fb.className = "answer-feedback bad";
+          fb.textContent = "✘ Nicht richtig. Eine saure Lösung hat einen pH-Wert kleiner als 7.";
+        }
+      }
+
+      updateSummary();
+    }
+
+    function awardQuestion(key) {
+      if (!state.awarded[key]) {
+        state.awarded[key] = true;
+        state.score += 1;
+        updateScore();
+      }
+    }
+
+    function updateScore() {
+      document.getElementById("score").textContent = state.score;
+      const pct = Math.round((state.score / state.maxScore) * 100);
+      document.getElementById("progressBar").style.width = pct + "%";
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const summary = document.getElementById("finalSummary");
+      const solvedStations = ["station1","station2","station3","station4","station5","station6"].filter(k => state.awarded[k]).length;
+      const solvedQuestions = ["q1","q2","q3","q4","q5","q6","q7","q8"].filter(k => state.awarded[k]).length;
+
+      let text = `<strong>Zwischenstand:</strong> Du hast ${solvedStations} von 6 Stationen passend gelöst und ${solvedQuestions} von 8 Auswertungsfragen richtig beantwortet.`;
+
+      if (state.score === state.maxScore) {
+        text += `<br><br><strong>Super!</strong> Du hast die komplette Aufgabe erfolgreich bearbeitet.`;
+      } else if (solvedStations < 6) {
+        text += `<br><br>Bearbeite zuerst noch fehlende Stationen und prüfe dann die Auswertungsfragen.`;
+      } else if (solvedQuestions < 8) {
+        text += `<br><br>Die Stationen sind geschafft. Jetzt fehlen noch Auswertungsfragen.`;
+      } else {
+        text += `<br><br>Fast fertig. Prüfe noch einmal deine Stationen oder Antworten.`;
+      }
+
+      summary.innerHTML = text;
+    }
+
+    function scrollToAnalysis() {
+      document.getElementById("analysisSection").scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+
+    function resetAll() {
+      state.score = 0;
+      state.awarded = {};
+      stationData.forEach(st => resetStation(st.id));
+
+      document.getElementById("q1").value = "";
+      document.getElementById("q2").value = "";
+      document.getElementById("q3").value = "";
+      document.getElementById("q4").value = "";
+      document.getElementById("q5").value = "";
+      document.getElementById("q6").value = "";
+      document.getElementById("q7").value = "";
+      document.getElementById("q8").value = "";
+
+      [1,2,3,4,5,6,7,8].forEach(n => {
+        const fb = document.getElementById(`fb${n}`);
+        fb.textContent = "";
+        fb.className = "answer-feedback";
+      });
+
+      updateScore();
+    }
+
+    init();
+  </script>
+</body>
+</html>
